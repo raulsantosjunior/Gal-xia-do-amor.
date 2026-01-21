@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Galáxia</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+}
+
+/* estrelas */
+.stars{
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size:50px 50px, 80px 80px;
+  animation: move 60s linear infinite;
+  opacity:.5;
+}
+
+@keyframes move{
+  from{transform:translate(0,0)}
+  to{transform:translate(-50%,-50%)}
+}
+
+/* planeta */
+.planet{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:220px;
+  height:220px;
+  margin:-110px;
+  border-radius:50%;
+  background:linear-gradient(120deg,#c96,#864,#c96);
+  box-shadow:0 0 60px rgba(255,200,150,.6);
+}
+
+/* anel */
+.ring{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:340px;
+  height:120px;
+  margin:-60px -170px;
+  border:3px solid rgba(255,200,255,.6);
+  border-radius:50%;
+  transform:rotateX(65deg);
+}
+
+/* palavras */
+.word{
+  position:absolute;
+  color:#fff;
+  font-size:14px;
+  animation: spin 20s linear infinite;
+  white-space:nowrap;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg) translateX(160px)}
+  to{transform:rotate(360deg) translateX(160px)}
+}
+
+/* centro */
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:white;
+  font-size:18px;
+  text-align:center;
+  text-shadow:0 0 10px pink;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="planet"></div>
+<div class="ring"></div>
+
+<div class="center">
+  CÊ É A<br>
+  MINHA GALÁXIA ❤️
+</div>
+
+<script>
+const words=[
+"Te amo","Minha vida","Princesa","Linda","Meu tudo","Rainha",
+"Meu universo","Minha estrela","Minha lua","Meu sol",
+"Minha paz","Meu amor eterno","Única","Perfeita","Minha galáxia"
+];
+
+words.forEach((w,i)=>{
+  const d=document.createElement("div");
+  d.className="word";
+  d.innerText=w;
+  d.style.top="50%";
+  d.style.left="50%";
+  d.style.animationDelay=`-${i*1.2}s`;
+  document.body.appendChild(d);
+});
+</script>
+
+</body>
+</html>
